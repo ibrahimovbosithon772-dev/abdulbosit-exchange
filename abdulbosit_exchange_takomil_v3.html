@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17130b"><title>АБДУЛБОСИТ EXCHANGE</title>
+<style>
+:root{--bg:#100e0a;--panel:#1d1911;--gold:#e6bd54;--gold2:#f8df91;--muted:#b7aa8b;--line:#493b1d;--red:#e77d72;--green:#83c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302512 0,#100e0a 55%);color:#f7f0df;font:15px system-ui,sans-serif}
+header{padding:20px 14px;text-align:center;border-bottom:1px solid var(--line);background:#17130b;position:sticky;top:0;z-index:2}.brand{color:var(--gold);font-weight:900;letter-spacing:2px;font-size:23px}.sub{color:var(--muted);font-size:11px;letter-spacing:2px}
+main{max-width:900px;margin:auto;padding:14px}.notice{border:1px solid #6b5424;background:#211b0e;color:#ead49a;border-radius:12px;padding:11px;margin-bottom:12px;font-size:12px;line-height:1.5}
+nav{display:flex;gap:7px;overflow:auto;padding:3px 0 13px}nav button{white-space:nowrap;border:1px solid var(--line);background:#1b170f;color:var(--muted);padding:10px 12px;border-radius:10px}nav button.active{background:linear-gradient(135deg,#f4d77e,#bd8c28);color:#211806;font-weight:800}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat,.card{background:linear-gradient(145deg,#252014,#19160f);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:11px}.stat small{color:var(--muted)}.stat strong{display:block;color:var(--gold2);font-size:19px;margin-top:7px;overflow-wrap:anywhere}
+h2{font-size:18px;color:var(--gold2);margin:8px 0 12px}h3{font-size:15px;color:var(--gold);margin:0 0 10px}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}input,select{width:100%;background:#100e0a;color:#fff2d1;border:1px solid #594825;border-radius:9px;padding:11px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}button.primary{background:linear-gradient(135deg,#f5d77d,#bd8b29);color:#201805;border:0;border-radius:10px;padding:12px;font-weight:800;width:100%;margin-top:12px}button.secondary{background:#2b2416;border:1px solid var(--line);color:var(--gold2);border-radius:9px;padding:9px 11px;margin:4px 4px 0 0}
+.item{padding:10px 0;border-bottom:1px solid #40351f;display:flex;justify-content:space-between;gap:8px}.item:last-child{border:0}.muted{color:var(--muted);font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}.empty{color:var(--muted);text-align:center;padding:15px}.small{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.stat{padding:11px}.stat strong{font-size:16px}}
+</style></head><body>
+<header><div class="brand">👑 АБДУЛБОСИТ</div><div class="brand" style="font-size:18px">EXCHANGE</div><div class="sub">ВАЛЮТА ҲИСОБ-КИТОБ ТИЗИМИ</div></header>
+<main>
+<div class="notice"><b>Такомиллаштирилган синов версияси.</b> Эски синов операциялари ўчирилмайди: аввалги сақлаш калити сақланади. Маълумотлар ҳозирча шу телефонда; икки телефон синхронлаши учун сервер уланиши шарт. Ҳақиқий пул ҳисобини бошлашдан олдин қолдиқларни текширинг.</div>
+<nav><button class="active" data-tab="home">Бош саҳифа</button><button data-tab="opening">Бошланғич қолдиқ</button><button data-tab="deal">Олди-сотди</button><button data-tab="expense">Харажат</button><button data-tab="history">Тарих</button><button data-tab="balances">Қолдиқлар</button></nav>
+<section class="page active" id="home"><h2>Капитал ва асосий кўрсаткичлар</h2>
+<div class="stat"><small>УМУМИЙ КАПИТАЛ (UZS эквиваленти)</small><strong id="capital">0</strong><div class="small">Нақд + карта + барча валюталарнинг баҳоланган қиймати.</div></div>
+<div class="grid">
+<div class="stat"><small>Нақд маблағ (UZS)</small><strong id="cashuzs">0</strong></div><div class="stat"><small>Карта маблағи (UZS)</small><strong id="carduzs">0</strong></div>
+<div class="stat"><small>Жами харажатлар</small><strong id="expenses">0</strong></div><div class="stat"><small>Савдо айланмаси</small><strong id="turnover">0</strong></div>
+<div class="stat"><small>Савдодан фойда</small><strong id="profit">0</strong></div><div class="stat"><small>Операциялар</small><strong id="count">0</strong></div>
+</div><div class="card"><h3>Капитални баҳолаш курслари</h3><div class="small">1 бирлик валюта неча сўм эканини киритинг. Бу курс капиталнинг UZSдаги тахминий қийматини ҳисоблаш учун.</div><div id="valuationInputs"></div><button class="primary" onclick="saveValuations()">Курсларни сақлаш</button></div>
+<div class="card"><h3>Фойда ҳисоблаш усули</h3><div class="small">Савдодан фойда ўртача таннарх усулида ҳисобланади. Бошланғич валюта қолдиқларига ҳам таннарх курси киритинг. Харажатлар алоҳида кўрсатилади ва соф натижадан айирилади.</div></div>
+</section>
+<section class="page" id="opening"><h2>Бошланғич қолдиқлар</h2><div class="card"><h3>Нақд пул</h3><div id="cashInputs"></div></div><div class="card"><h3>Картадаги пул</h3><div id="cardInputs"></div><button class="primary" onclick="saveOpening()">Бошланғич қолдиқларни сақлаш</button><div class="small">Ҳар бир валюта миқдорини киритинг. Бошланғич валюта қолдиқлари таннархи учун 1 валюта бирлигига тўғри келадиган сўм курсини ҳам киритинг.</div></div></section>
+<section class="page" id="deal"><h2>Валюта олди-сотдиси</h2><div class="card">
+<label>Операция тури</label><select id="kind"><option value="buy">Валюта сотиб олиш (мижоздан)</option><option value="sell">Валюта сотиш (мижозга)</option></select>
+<div class="row"><div><label>Валюта</label><select id="currency"><option>USD</option><option>RUB</option><option>KZT</option><option>KGS</option><option>EUR</option><option>TRY</option></select></div><div><label>Миқдор</label><input id="amount" type="number" min="0" step="any" placeholder="Миқдор"></div></div>
+<div class="row"><div><label>Курс (1 валюта = UZS)</label><input id="rate" type="number" min="0" step="any" placeholder="Курс"></div><div><label>Тўлов жойи</label><select id="payment"><option>Нақд</option><option>Карта</option></select></div></div>
+<label>Изоҳ</label><input id="dealnote" placeholder="Мижоз ёки изоҳ"><button class="primary" onclick="addDeal()">Операцияни сақлаш</button></div></section>
+<section class="page" id="expense"><h2>Харажат киритиш</h2><div class="card"><label>Харажат номи</label><input id="expname" placeholder="Ижара, йўл, овқат ва ҳ.к."><div class="row"><div><label>Сумма (UZS)</label><input id="expamount" type="number" min="0" placeholder="Сумма"></div><div><label>Қайси маблағдан?</label><select id="exppay"><option>Нақд</option><option>Карта</option></select></div></div><button class="primary" onclick="addExpense()">Харажатни сақлаш</button></div></section>
+<section class="page" id="history"><h2>Операциялар тарихи</h2><div class="card"><div id="allhistory" class="empty">Маълумот йўқ</div></div><button class="secondary" onclick="exportCSV()">CSV ҳисоботни юклаш</button><button class="secondary" onclick="backup()">Захира нусха олиш</button></section>
+<section class="page" id="balances"><h2>Нақд, карта ва валюта қолдиқлари</h2><div class="card"><h3>Нақд</h3><div id="cashList"></div></div><div class="card"><h3>Карта</h3><div id="cardList"></div></div><div class="card"><h3>Жами</h3><div id="totalList"></div></div></section>
+<footer class="small" style="text-align:center;padding:20px">АБДУЛБОСИТ EXCHANGE · ТАКОМИЛЛАШТИРИЛГАН СИНОВ ВЕРСИЯСИ</footer>
+</main>
+<script>
+const KEY='abd_exchange_demo_v1', C=['USD','RUB','KZT','KGS','EUR','TRY','UZS'];
+let data=JSON.parse(localStorage.getItem(KEY)||'{"deals":[],"expenses":[]}');
+data.deals=data.deals||[];data.expenses=data.expenses||[];data.opening=data.opening||{cash:{},card:{}};data.valuations=data.valuations||{};
+C.forEach(c=>{data.opening.cash[c]=Number(data.opening.cash[c]||0);data.opening.card[c]=Number(data.opening.card[c]||0);if(data.valuations[c]==null)data.valuations[c]=c==='UZS'?1:0});
+const fmt=n=>Number(n||0).toLocaleString('uz-UZ',{maximumFractionDigits:2}),$=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showTab(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function makeInputs(target,obj,prefix){$(target).innerHTML=C.map(c=>`<label>${c}</label><input type="number" min="0" step="any" id="${prefix}_${c}" value="${obj[c]||0}">`).join('')}
+makeInputs('cashInputs',data.opening.cash,'oc');makeInputs('cardInputs',data.opening.card,'od');
+$('valuationInputs').innerHTML=C.filter(c=>c!=='UZS').map(c=>`<label>1 ${c} = UZS</label><input type="number" min="0" step="any" id="val_${c}" value="${data.valuations[c]||0}" placeholder="${c} баҳолаш курси">`).join('');
+function saveOpening(){C.forEach(c=>{data.opening.cash[c]=+$('oc_'+c).value||0;data.opening.card[c]=+$('od_'+c).value||0});persist();alert('Бошланғич қолдиқлар сақланди')}
+function saveValuations(){C.filter(c=>c!=='UZS').forEach(c=>data.valuations[c]=+$('val_'+c).value||0);persist();alert('Баҳолаш курслари сақланди')}
+function addDeal(){let a=+$('amount').value,r=+$('rate').value;if(!(a>0&&r>0)){alert('Миқдор ва курсни тўғри киритинг');return}data.deals.unshift({id:Date.now(),kind:$('kind').value,currency:$('currency').value,amount:a,rate:r,payment:$('payment').value,note:$('dealnote').value,date:new Date().toISOString(),uzs:a*r});persist();['amount','rate','dealnote'].forEach(x=>$(x).value='');alert('Операция сақланди')}
+function addExpense(){let a=+$('expamount').value,n=$('expname').value.trim();if(!(a>0&&n)){alert('Харажат номи ва суммасини киритинг');return}data.expenses.unshift({id:Date.now(),name:n,amount:a,payment:$('exppay').value,date:new Date().toISOString()});persist();$('expamount').value='';$('expname').value='';alert('Харажат сақланди')}
+function ledgers(){let out={cash:{...data.opening.cash},card:{...data.opening.card}};C.forEach(c=>{out.cash[c]=+out.cash[c]||0;out.card[c]=+out.card[c]||0});
+[...data.deals].sort((a,b)=>a.id-b.id).forEach(x=>{let k=x.payment==='Карта'?'card':'cash',u=Number(x.uzs)||x.amount*x.rate;if(x.kind==='buy'){out[k].UZS-=u;out[k][x.currency]+=x.amount}else{out[k].UZS+=u;out[k][x.currency]-=x.amount}});
+data.expenses.forEach(x=>{let k=x.payment==='Карта'?'card':'cash';out[k].UZS-=x.amount});return out}
+function profitCalc(){let stock={};C.filter(c=>c!=='UZS').forEach(c=>{let qty=data.opening.cash[c]+data.opening.card[c];let cost=qty*(+data.valuations[c]||0);stock[c]={qty,cost}});
+let profit=0;[...data.deals].sort((a,b)=>a.id-b.id).forEach(x=>{let s=stock[x.currency]||(stock[x.currency]={qty:0,cost:0}),u=Number(x.uzs)||x.amount*x.rate;if(x.kind==='buy'){s.qty+=x.amount;s.cost+=u}else{let avg=s.qty>0?s.cost/s.qty:0;profit+=u-x.amount*avg;s.qty-=x.amount;s.cost-=x.amount*avg;if(s.qty<0&&s.qty>-.000001)s.qty=0}});return profit}
+function render(){let l=ledgers(),total={},capital=0;C.forEach(c=>{total[c]=l.cash[c]+l.card[c];let v=c==='UZS'?1:(+data.valuations[c]||0);capital+=total[c]*v});
+let exp=data.expenses.reduce((s,x)=>s+x.amount,0),turn=data.deals.reduce((s,x)=>s+(Number(x.uzs)||x.amount*x.rate),0),profit=profitCalc();
+$('capital').textContent=fmt(capital)+' UZS';$('cashuzs').textContent=fmt(l.cash.UZS);$('carduzs').textContent=fmt(l.card.UZS);$('expenses').textContent=fmt(exp);$('turnover').textContent=fmt(turn);$('profit').textContent=fmt(profit-exp)+' UZS';$('count').textContent=data.deals.length;
+$('cashList').innerHTML=C.map(c=>`<div class="item"><b>${c}</b><b>${fmt(l.cash[c])}</b></div>`).join('');$('cardList').innerHTML=C.map(c=>`<div class="item"><b>${c}</b><b>${fmt(l.card[c])}</b></div>`).join('');$('totalList').innerHTML=C.map(c=>`<div class="item"><b>${c}</b><b class="${total[c]>=0?'positive':'negative'}">${fmt(total[c])}</b></div>`).join('');
+$('allhistory').innerHTML=[...data.deals.map(x=>({...x,type:'deal'})),...data.expenses.map(x=>({...x,type:'expense'}))].sort((a,b)=>b.id-a.id).map(x=>x.type==='deal'?`<div class="item"><div><b>${x.kind==='buy'?'Валюта сотиб олинди':'Валюта сотилди'} · ${x.currency}</b><div class="muted">${new Date(x.date).toLocaleString('uz-UZ')} · ${x.payment} · ${x.note||''}</div></div><b>${fmt(x.amount)} ${x.currency}<br><span class="muted">${fmt(Number(x.uzs)||x.amount*x.rate)} UZS</span></b></div>`:`<div class="item"><div><b>${x.name}</b><div class="muted">${new Date(x.date).toLocaleString('uz-UZ')} · Харажат · ${x.payment}</div></div><b class="negative">−${fmt(x.amount)} UZS</b></div>`).join('')||'<div class="empty">Маълумот йўқ</div>'}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abd_exchange_backup.json';a.click();URL.revokeObjectURL(a.href)}
+function exportCSV(){let rows=[['Тур','Валюта/номи','Миқдор','Курс','UZS','Тўлов','Сана'],...data.deals.map(x=>[x.kind,x.currency,x.amount,x.rate,x.uzs,x.payment,x.date]),...data.expenses.map(x=>['Харажат',x.name,x.amount,'',x.amount,x.payment,x.date])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='abd_exchange_hisobot.csv';a.click();URL.revokeObjectURL(a.href)}
+render();
+</script></body></html>
